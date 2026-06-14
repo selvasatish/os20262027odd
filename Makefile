@@ -1,2 +1,13 @@
+CC=gcc
+
+CFLAGS=-Wall -Wextra
+
+SRC=src/main.c \
+    src/tokenizer.c \
+    src/command_executor.c 
+
 all:
-	gcc src/main.c -o shellforge
+	$(CC) $(CFLAGS) $(SRC) -o shellforge
+
+clean:
+	rm -f shellforge

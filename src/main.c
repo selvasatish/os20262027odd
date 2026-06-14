@@ -1,28 +1,47 @@
 #include <stdio.h>
 #include <string.h>
+#include <unistd.h>
+#include <stdlib.h>
+
+/* External Functions */
+void tokenize(char *input, char *args[]);
+void execute_command(char *args[]);
+
 
 int main()
 {
-    char input[100];
+    char input[1024];
+    char *args[64];
+
+    printf("\n=====================================\n");
+    printf("       ShellForge Bootstrap\n");
+    printf("=====================================\n");
+
+    printf("ShellForge PID : %d\n", getpid());
+    printf("Parent PID     : %d\n", getppid());
+
+    printf("=====================================\n\n");
 
     while(1)
     {
         printf("shellforge> ");
 
-        fgets(input,sizeof(input),stdin);
-
-        if(strcmp(input,"exit\n")==0)
-            break;
-
-        char *token;
-
-        token = strtok(input," \n");
-
-        while(token != NULL)
+        if(fgets(input, sizeof(input), stdin) == NULL)
         {
-            printf("Token: %s\n",token);
+            break;
+        }
 
-            token = strtok(NULL," \n");
+        if(strcmp(input, "exit\n") == 0)
+        {
+            printf("Exiting ShellForge...\n");
+            break;
+        }
+
+        tokenize(input, args);
+
+        if(args[0] != NULL)
+        {
+            execute_command(args);
         }
     }
 
